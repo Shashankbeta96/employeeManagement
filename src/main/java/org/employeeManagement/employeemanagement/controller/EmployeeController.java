@@ -24,8 +24,8 @@ public class EmployeeController {
     }
 
     @PostMapping//handles http post request
-    public EmployeeDTO saveEmployee(@RequestBody @Valid EmployeeRequestDTO employeeDTO) { //request body converts the json to employee object
-        return empService.saveEmployee(employeeDTO);
+    public EmployeeDTO saveEmployee(@RequestBody @Valid EmployeeRequestDTO employeeDTO, @RequestHeader("Idempotency-Key") String idempotencyKey) { //request body converts the json to employee object
+        return empService.saveEmployee(employeeDTO, idempotencyKey);
     }
 
     @GetMapping
